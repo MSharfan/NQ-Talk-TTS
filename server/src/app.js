@@ -36,17 +36,6 @@ app.use((req, res, next) => {
   next();
 });
 
-// Root endpoint — NEW
-app.get('/', (req, res) => {
-  res.status(200).json({
-    name: 'NQ SADA API',
-    version: '0.1.0',
-    status: 'online',
-    mode: 'demo',
-  });
-});
-
-// API routes
 app.use('/api', routes);
 app.use(notFound);
 app.use(errorHandler);
