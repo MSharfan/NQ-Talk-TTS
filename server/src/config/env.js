@@ -5,7 +5,7 @@ const schema = z
   .object({
     NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
     PORT: z.coerce.number().int().positive().default(5000),
-    CORS_ORIGIN: z.string().default('http://localhost:5173'),
+    CORS_ORIGIN: z.string().default('http://localhost:5173,https://nq-talk-tts.vercel.app,https://nq-talk-tts-git-main-sharfans-projects.vercel.app'),
 
     TTS_PROVIDER: z.enum(['mock', 'google']).default('google'),
     // Optional when Google Application Default Credentials are available (for example, on GCP).
