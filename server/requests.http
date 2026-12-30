@@ -1,0 +1,34 @@
+### Works with the VS Code "REST Client" extension. For Postman, copy the bodies.
+@host = http://localhost:5000
+
+### Health (shows provider and today's character budget)
+GET {{host}}/api/health
+
+### List voices (optionally ?language=hi)
+GET {{host}}/api/voices
+
+### Preview (max 200 chars). Use any id returned by /api/voices
+POST {{host}}/api/tts/preview
+Content-Type: application/json
+
+{
+  "text": "Hello! This is a preview of your voice.",
+  "voiceId": "mock-en-US-Standard-A",
+  "settings": { "speed": 1, "pitch": 0, "format": "mp3" }
+}
+
+### Generate (up to 5000 chars, auto-chunked)
+POST {{host}}/api/tts/generate
+Content-Type: application/json
+
+{
+  "text": "This is a longer piece of text. It will be split on sentence boundaries when needed.",
+  "voiceId": "mock-en-US-Standard-A",
+  "settings": { "speed": 1.1, "pitch": 0, "format": "wav" }
+}
+
+### Error shape check (voice does not exist)
+POST {{host}}/api/tts/preview
+Content-Type: application/json
+
+{ "text": "hi", "voiceId": "does-not-exist" }
